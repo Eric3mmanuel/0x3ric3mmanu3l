@@ -1,0 +1,10 @@
+import Link from "next/link";
+import { SectionHeading } from "@/components/section-heading";
+import { ArrowUpRight, BookOpen, FileCode2, Lightbulb } from "lucide-react";
+export const metadata = {title:"Insights | 0x3ric3mmanu3l"};
+const posts=[
+  {title:"Understanding flash loans: atomic transactions in DeFi",category:"DeFi fundamentals",desc:"A learning note on how uncollateralized, single-transaction borrowing works, why repayment is enforced atomically and what risks developers need to understand.",icon:Lightbulb},
+  {title:"What happens when a dApp connects to your wallet?",category:"Web3 development",desc:"A practical look at wallet connection, account permissions, chain IDs, signing requests and transaction lifecycle states.",icon:BookOpen},
+  {title:"My test-first approach to Solidity projects",category:"Smart contracts",desc:"Notes on contract tests, edge cases, access control and why a successful compile is only the beginning.",icon:FileCode2},
+];
+export default function Insights(){return <div className="container section"><SectionHeading eyebrow="Learning in public" title="Notes from the Web3 rabbit hole" description="Technical explainers, build logs and lessons learned as I deepen my understanding of decentralized systems."/><div className="grid md:grid-cols-3" style={{gap:18}}>{posts.map(p=><article className="panel card-hover" key={p.title} style={{padding:24}}><div style={{color:"var(--purple)"}}><p.icon size={25}/></div><div className="eyebrow" style={{marginTop:22}}>{p.category}</div><h2 className="heading" style={{fontSize:"1.08rem",lineHeight:1.45,margin:"10px 0"}}>{p.title}</h2><p className="muted" style={{lineHeight:1.8}}>{p.desc}</p><span className="tag">Article draft / planned</span></article>)}</div><p className="muted" style={{marginTop:22}}>These are suggested editorial topics, not published articles. Replace them with links to posts you have actually written.</p></div>}
